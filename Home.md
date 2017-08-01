@@ -2,7 +2,7 @@ Mostly complete tutorial and info on the various scripts, not really though...
 
 # BASIC SETUP
 
-Before doing any of this you should at least read this whole tutorial, in order to check that your folder structure and filenames are correct or to find out what options you should change.  
+Before doing any of this you should read the whole wiki, in order to check that your folder structure and filenames are correct or to find out what options you should change.  
 Clone the repository to your webserver, edit the config.cfg file to match the path of media folders ( I **STRONGLY** recommend that you use shortcuts to your media folders, so that the full path of the files remains hidden, hence making this all more secure). You will also need to register to TMDB in order to obtain an api key, which you can find more info about [here](https://developers.themoviedb.org/3/getting-started). Once you have your key, simple paste it inside the quotation marks of the TMDBapi variable, so that it looks like this: ```TMDBapi="abcdefghi..."```  
 After editing the config, you will want to run "./buildDBs.sh 3" and, once that is done, "./buildHtml.sh 3". In theory you are done, now simply access the generated html through your browser and everything should simply work! (and if it's kind of broken, odds are you can simply edit the json database to fix stuff for you!)  
 **ATTENTION!**  
