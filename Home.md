@@ -18,10 +18,14 @@ However i want to clarify some things:
 * If your files have different names you can obviously edit the regex values. If you need more regex options you can edit parseMfilename.sh and parseTVfilename.sh, find ```if [[ "${filename}" =~ ${regexM} ]]; then #if filename matches regex then it's a movie we want to work on!``` or ```if [[ "${filename}" =~ ${regexTV1} ]] || [[ "${filename}" =~ ${regexTV2} ]] || [[ "${filename}" =~ ${regexTV3} ]] || [[ "${filename}" =~ ${regexTV4} ]]; then```, respectively and edit them to fit your needs.
 * compression of images is done by running convert with these settings ```-strip -interlace Plane -gaussian-blur 0.05 -quality 85% ```, tinypng and compression are separate, so you can run both, either or neither, depending on the settings you choose. 
 
+# Subtitles
+The scripts look for any `.srt` file matching the name of the video, it also detects language ( and thus creates different options in the player) by checking if there is a `_lang` before the extension ( for example: `MyMovie_esp.srt` will be identified as `esp`). If your subtitle's name is just `MyMovie.srt` the scripts assume it's english. 
+
 # What every file does
 Simple run down of the function of every file, in alphabetical order:
 * bMhtml.sh builds the html for the movies' database, doesn't take any arguments
-* bTVhtml.sh builds the html for the tv shows' database, doesn't take any arguments
+* bTVhtml.sh builds the html for the tv shows' database, doesn't take any arguments, the work is parallelized through bTVShows.sh
+* bTVShow.sh, called by bTVhtml.sh, has 2 arguments, the ID of the show and it's name. Creates a temporary file with all the html of the single show. bTVhtml.sh takes care of stitching it all together
 * buildDBs.sh builds the databases. It takes either 1, 2 or 3 as argument, where 1 only searches in the movie path and builds the movie database, 2 only for the tv shows, and 3 for both.  
 What the script actually does is run find in the set paths, searching for any ".mp4" files in that path. Once a file has been found, it passes it to parseMfilename.sh/parseTVfilename.sh.
 * buildHtml.sh builds the html. It's a wrapper for bMhtml and bTVhtml, with the same options as buildDBs.sh. So if you run ```buildHtml.sh 3``` it will run bMhtml and then bTVhtml
