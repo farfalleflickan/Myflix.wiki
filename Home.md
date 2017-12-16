@@ -11,6 +11,8 @@ So, by the default, the script kind of expects a tv show to adhere to the follow
 `/path/to/files/NameofTVshow/Season.1/NameOfTVshow.S01E01.mp4`
 In order to have episodes matching their seasons, all episodes of a season should be inside their own folder, so that if your tv show has the path `/path/to/files/NameofTVshow/` and you have 10 seasons of it, you will have subfolders names Season.1 through Season.10, with the matching episodes inside, as the script counts the subfolders of `/path/to/files/NameofTVshow/` to find out the number of available seasons.
 
+If you want to password protect your myflix files, you might want to look at [this](https://github.com/pastapojken/JSONlogin)!
+
 # THE *.NFO SETUP
 If you already have a bunch of ```.nfo``` files that contain your metadata, you can use the ```nfoToDBs.sh``` to generate your json databases. Once that is done, use ```buildHtml.sh``` to build the webpages!
 
