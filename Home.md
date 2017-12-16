@@ -11,6 +11,10 @@ So, by the default, the script kind of expects a tv show to adhere to the follow
 `/path/to/files/NameofTVshow/Season.1/NameOfTVshow.S01E01.mp4`
 In order to have episodes matching their seasons, all episodes of a season should be inside their own folder, so that if your tv show has the path `/path/to/files/NameofTVshow/` and you have 10 seasons of it, you will have subfolders names Season.1 through Season.10, with the matching episodes inside, as the script counts the subfolders of `/path/to/files/NameofTVshow/` to find out the number of available seasons.
 
+# THE *.NFO SETUP
+If you already have a bunch of ```.nfo``` files that contain your metadata, you can use the ```nfoToDBs.sh``` to generate your json databases. Once that is done, use ```buildHtml.sh``` to build the webpages!
+
+
 # THE CONFIG FILE
 I hate to repeat myself and I **WANT** people to read the config file since it's all fairly self explanatory, so if you want to know the options, read the config file and you will have your answers.  
 However i want to clarify some things:
@@ -38,6 +42,10 @@ The script uses curl and grep to search for the first ID it can find in the html
 * parseMfilename.sh takes 1 argument, the path of the file to be parsed and added to the movie database. This is where the bulk of of the program is, it calls all the other scripts and assembles the json database
 * parseTVfilename.sh takes 1 argument, the path of the file to be parsed and added to the tv show database. This is where the bulk of of the program is, it calls all the other scripts and assembles the json database
 * fixFile.sh takes 2 to 3 arguments, 1st argument is the complete filepath (same as in DBs) to the file entry you want to change, 2nd argument is the new ID of the movie/tv show to put in the database, 3rd argument is the filepath/url to the new poster
+* nfoToDBs.sh builds the databases. It takes either 1, 2 or 3 as argument, where 1 only searches in the movie path and builds the movie database, 2 only for the tv shows, and 3 for both.  
+What the script actually does is run find in the set paths, searching for any ".nfo" files in that path. Once a file has been found, it passes it to parseMnfo.sh/parseTVnfo.sh.
+* parseMnfo.sh takes 1 argument, the path of the file to be parsed and added to the movie database. This is where the bulk of of the program is, it analyzes the given *.nfo file and assembles the json database
+* parseTVnfo.sh takes 1 argument, the path of the file to be parsed and added to the movie database. This is where the bulk of of the program is, it analyzes the given *.nfo file and assembles the json database
 
 If any of the "get" scripts fails, the matching fields in the database will either be empty or "null"
 
